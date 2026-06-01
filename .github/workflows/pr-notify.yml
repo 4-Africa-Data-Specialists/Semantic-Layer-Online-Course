@@ -1,0 +1,12 @@
+
+name: PR Notifications
+ 
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+ 
+jobs:
+  notify:
+    uses: 4-Africa-Data-Specialists/org-workflows/.github/workflows/google-chat-pr-notify.yml@main
+    secrets:
+      GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
